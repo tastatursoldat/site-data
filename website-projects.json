@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T18:28:57.008Z",
+  "updated": "2026-12-13T18:49:01.146Z",
   "projects": [
     {
       "id": "mqzkqmcc638f8",
@@ -157,6 +157,19 @@
       "film": "916850838",
       "published": true,
       "num": "002"
+    },
+    {
+      "id": "mxm75xao1lyqn",
+      "slug": "untitled-2026",
+      "client": "self initiated",
+      "title": "untitled, 2026",
+      "year": "2026",
+      "num": "017",
+      "type": "Documentary",
+      "location": "Europe",
+      "preview": "",
+      "film": "1254973947",
+      "published": true
     }
   ],
   "collaborators": [
