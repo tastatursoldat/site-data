@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-06-29T18:52:11.110Z",
+  "updated": "2026-12-13T17:44:36.834Z",
   "projects": [
     {
       "id": "mqzkqmcc638f8",
@@ -157,6 +157,118 @@
       "film": "916850838",
       "published": true,
       "num": "002"
+    }
+  ],
+  "collaborators": [
+    {
+      "id": "c_zy1zij",
+      "name": "Noel Oppliger",
+      "url": "https://noeloppliger.com/"
+    },
+    {
+      "id": "c_eg5dvb",
+      "name": "+ANAN",
+      "url": "https://www.instagram.com/anan________anan/"
+    },
+    {
+      "id": "c_2bufa1",
+      "name": "Tristan Fontanive",
+      "url": "https://www.instagram.com/ttevina/"
+    },
+    {
+      "id": "c_0ur6dy",
+      "name": "Ettore Bruni",
+      "url": "https://vimeo.com/user168662288"
+    },
+    {
+      "id": "c_cnx73m",
+      "name": "Jesus Gonzáles",
+      "url": ""
+    },
+    {
+      "id": "c_ho2j16",
+      "name": "Yanik Zollinger",
+      "url": "https://www.yanikzollinger.com/"
+    },
+    {
+      "id": "c_sngpjw",
+      "name": "Jascha Zurbuchen",
+      "url": "https://jaywachuf.com/"
+    },
+    {
+      "id": "c_86g95u",
+      "name": "LieVin",
+      "url": "https://www.instagram.com/lievinnewaura/"
+    },
+    {
+      "id": "c_kscndx",
+      "name": "Ryler Smith",
+      "url": "https://www.instagram.com/rylersmith/"
+    },
+    {
+      "id": "c_6heak6",
+      "name": "Shelter12",
+      "url": "https://shelter12.com/"
+    },
+    {
+      "id": "c_3wd8xm",
+      "name": "Magnolia Pink",
+      "url": "https://www.instagram.com/magnoliapinkk/"
+    },
+    {
+      "id": "c_pqrke1",
+      "name": "Orbit Robotics",
+      "url": "https://www.orbitrobotics.ch/"
+    },
+    {
+      "id": "c_c3jq54",
+      "name": "Cerrion",
+      "url": "https://www.cerrion.com/"
+    },
+    {
+      "id": "c_9m5xv5",
+      "name": "Theseus Robotics",
+      "url": "https://theseus.bot/"
+    },
+    {
+      "id": "c_de7sgd",
+      "name": "mimic robotics",
+      "url": "https://www.mimicrobotics.com/"
+    },
+    {
+      "id": "c_0b6vn8",
+      "name": "kaisin.",
+      "url": "https://kaisin.ch/"
+    },
+    {
+      "id": "c_pbx1m0",
+      "name": "ffhomewear",
+      "url": "https://ffhomeware.ch/"
+    },
+    {
+      "id": "c_4gvn5t",
+      "name": "farbfilm studio",
+      "url": "https://farbfilm.ch/"
+    },
+    {
+      "id": "c_8y6lhf",
+      "name": "inuikii",
+      "url": "https://www.inuikii.com/"
+    },
+    {
+      "id": "c_4gquis",
+      "name": "keen",
+      "url": "https://www.keenwellbeing.com/"
+    },
+    {
+      "id": "c_f0y4vm",
+      "name": "Klima-Allianz",
+      "url": "https://www.klima-allianz.ch/"
+    },
+    {
+      "id": "c_n0lguk",
+      "name": "Burak Erinmez",
+      "url": "https://www.burakerinmez.com/"
     }
   ]
 }
