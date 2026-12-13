@@ -100,26 +100,26 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
     '#me-app.nogl #me-dial,#me-app.nogl #me-stamp{display:none;}'+
     '#me-brand{position:fixed;top:18px;left:19px;z-index:10;font:700 15px/1.55 '+FONT+';color:#0a0a0a;cursor:pointer;}'+
     '#me-ctrl{position:fixed;top:18px;right:19px;z-index:10;display:flex;gap:18px;align-items:center;}'+
-    '#me-ctrl button,#me-corner button,#me-btncollabs{font:inherit;border:0;background:none;cursor:pointer;padding:0;}'+
-    '#me-ctrl .txt,#me-corner .txt,#me-btncollabs{font:700 15px/1.55 '+FONT+';color:#0a0a0a;}'+
+    '#me-ctrl button,#me-corner button{font:inherit;border:0;background:none;cursor:pointer;padding:0;}'+
+    '#me-ctrl .txt,#me-corner .txt{font:700 15px/1.55 '+FONT+';color:#0a0a0a;}'+
     '#me-ctrl .icon,#me-corner .icon{color:#0a0a0a;display:flex;align-items:center;}'+
     '#me-ctrl .icon svg,#me-corner .icon svg{width:15px;height:15px;}'+
     /* words answer: hover-in is INSTANT (apple: kill every latency), only the
        release back to full eases; press scales; keyboard sees an outline */
-    '#me-brand,#me-ctrl .txt,#me-corner .txt,#me-btncollabs,#me-corner .icon,#me-music,#me-about-close,'+
+    '#me-brand,#me-ctrl .txt,#me-corner .txt,#me-corner .icon,#me-music,#me-about-close,'+
     '#me-bar button,#me-close{'+
       'transition:opacity 100ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1);}'+
     '@media (hover:hover) and (pointer:fine){'+
-      '#me-brand:hover,#me-ctrl .txt:hover,#me-corner .txt:hover,#me-btncollabs:hover,#me-corner .icon:hover,'+
+      '#me-brand:hover,#me-ctrl .txt:hover,#me-corner .txt:hover,#me-corner .icon:hover,'+
       '#me-music:hover,#me-about-close:hover,#me-bar button:hover,#me-close:hover{'+
         'opacity:.55;transition-duration:0ms,160ms;}'+
     '}'+
-    '#me-brand:active,#me-ctrl .txt:active,#me-corner .txt:active,#me-btncollabs:active,#me-corner .icon:active,'+
+    '#me-brand:active,#me-ctrl .txt:active,#me-corner .txt:active,#me-corner .icon:active,'+
     '#me-music:active,#me-about-close:active,#me-bar button:active,#me-close:active{'+
       'transform:scale(0.97);}'+
-    '#me-ctrl .txt:focus-visible,#me-corner .txt:focus-visible,#me-btncollabs:focus-visible,#me-corner .icon:focus-visible,'+
+    '#me-ctrl .txt:focus-visible,#me-corner .txt:focus-visible,#me-corner .icon:focus-visible,'+
     '#me-about-close:focus-visible{outline:1.5px solid #0a0a0a;outline-offset:4px;}'+
-    '#me-ctrl .txt:focus:not(:focus-visible),#me-corner .txt:focus:not(:focus-visible),#me-btncollabs:focus:not(:focus-visible),'+
+    '#me-ctrl .txt:focus:not(:focus-visible),#me-corner .txt:focus:not(:focus-visible),'+
     '#me-corner .icon:focus:not(:focus-visible),#me-about-close:focus:not(:focus-visible){outline:none;}'+
     /* the bottom-right corner is the radio's home: the word radio, or —
        while a song plays — the pause glyph and the title in its place.
@@ -144,10 +144,12 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
     '#me-music .in{display:inline-block;white-space:nowrap;}'+
     '#me-music.scroll .in{animation:me-marq 6s ease-in-out infinite alternate;}'+
     '@keyframes me-marq{from{transform:translateX(0);}to{transform:translateX(var(--me-shift,0px));}}'+
-    /* the bottom-left corner is the collaborators', level with the radio across the page */
-    '#me-btncollabs{position:fixed;left:19px;bottom:17px;z-index:10;}#me-btncollabs[hidden]{display:none;}'+
-    /* the hover word stands on the line above it */
-    '#me-tc{position:fixed;left:19px;bottom:calc(17px + 1.55em);z-index:10;font:700 15px/1.55 '+FONT+';'+
+    /* the collaborators stand beside the radio, spaced as cinema is from about. the pause and the
+       title take no room until they are there, so the two words sit together in the silence */
+    '#me-corner #me-btncollabs{margin-right:5px;}#me-btncollabs[hidden]{display:none;}'+
+    '#me-app:not(.radio-on) #me-stop,#me-app:not(.titled) #me-music{position:absolute;right:0;bottom:0;}'+
+    /* the hover title moved to the free bottom-left corner */
+    '#me-tc{position:fixed;left:19px;bottom:17px;z-index:10;font:700 15px/1.55 '+FONT+';'+
       'font-variant-numeric:tabular-nums;color:#0a0a0a;pointer-events:none;min-height:1em;}'+
     // radio dial — a receiver wheel seen head-on: the needle is fixed dead
     // centre and the scale itself slides underneath as you scrub
@@ -291,10 +293,10 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
     '#me-about-screen .txt{margin:auto;max-width:32em;font:800 18px/1.85 '+FONT_LCD+';color:var(--me-theme-laid);mix-blend-mode:multiply;'+
       'white-space:pre-line;}'+   /* nothing after this may set colour again: it was doing exactly that */
     '#me-about-screen .txt a{color:var(--me-theme-laid);text-decoration:none;}'+
-    /* the collaborators have the about page's sheet and voice: two columns, one on a phone. pointing
-       at one lowers the rest, the way the index lowers every row but the one under the cursor */
-    '#me-about-screen .ab-collabs{columns:2;column-gap:4em;}'+
-    '#me-about-screen .ab-c{display:block;width:fit-content;break-inside:avoid;transition:opacity 160ms ease;}'+
+    /* the collaborators have the about page's sheet and voice, set a little closer: a list, not a
+       text. pointing at one lowers the rest, the way the index lowers every row but the one under the cursor */
+    '#me-about-screen .ab-collabs{line-height:1.5;}'+
+    '#me-about-screen .ab-c{display:block;width:fit-content;transition:opacity 160ms ease;}'+
     '@media (hover:hover){#me-about-screen .ab-collabs:has(a.ab-c:hover) .ab-c:not(:hover){opacity:.35;}}'+
     '#me-about-screen a.ab-c:focus-visible{outline:1.5px solid #0a0a0a;outline-offset:3px;}'+
     '#me-about-screen .ab-brand{position:fixed;top:18px;left:19px;font:700 15px/1.55 '+FONT+';color:#0a0a0a;cursor:pointer;}'+
@@ -304,7 +306,7 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
     '#me-note{position:fixed;inset:0;background:rgba(239,239,236,0.78);z-index:2147483700;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;'+
       'padding:6vh 7vw;box-sizing:border-box;cursor:pointer;transition:opacity 240ms ease;}'+
     '#me-app.noting #me-field,#me-app.noting #me-browse,#me-app.noting #me-stamp,'+
-      '#me-app.noting #me-ctrl,#me-app.noting #me-corner,#me-app.noting #me-btncollabs,#me-app.noting #me-col{opacity:0.35;}'+
+      '#me-app.noting #me-ctrl,#me-app.noting #me-corner,#me-app.noting #me-col{opacity:0.35;}'+
     '#me-field,#me-browse,#me-stamp,#me-ctrl,#me-corner,#me-col{transition:opacity 240ms ease;}'+
     '@starting-style{#me-note{opacity:0;}}'+
     '#me-note.closing{opacity:0;transition:opacity 140ms ease;}'+
@@ -326,7 +328,7 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
       /* everything is set a step smaller on a phone: the brand and the corner words, the date,
          the list, the dial's own labels and the two dot-matrix pages. A phone is held close, and
          at the sizes a desktop wants it all reads as shouting. */
-      '#me-brand,#me-ctrl .txt,#me-corner .txt,#me-btncollabs,#me-music,#me-corner #me-stop,#me-about-close,'+
+      '#me-brand,#me-ctrl .txt,#me-corner .txt,#me-music,#me-corner #me-stop,#me-about-close,'+
         '#me-col .plate,#me-note .nb,#me-about-screen .ab-brand{font-size:13px;}'+
       '#me-band .b-note,#me-band .b-title{font-size:14px;}'+
       '#me-band .g-label{font-size:9px;}#me-band .b-freq{font-size:10px;}'+
@@ -336,7 +338,7 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
       '#me-app.open #me-stamp{opacity:0;pointer-events:none;transition:opacity 120ms ease 140ms;}'+
       '#me-app.browse #me-tc{display:none;}'+
       '#me-col{display:block;position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px 76px;box-sizing:border-box;'+
-        /* the list ends above the bottom line: the collaborators stand where its rows would run */
+        /* the list ends above the bottom line: the corner words stand where its rows would run */
         '-webkit-mask-image:linear-gradient(#000 calc(100% - 72px),transparent calc(100% - 46px));'+
         'mask-image:linear-gradient(#000 calc(100% - 72px),transparent calc(100% - 46px));'+
         'opacity:0;pointer-events:none;transition:opacity 120ms ease;}'+
@@ -354,7 +356,6 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
       '.me-row span{font-size:13px;}'+
       '.me-row span:nth-child(3),.me-row span:nth-child(5){display:none;}'+
       '#me-music{max-width:calc(100vw - 180px);}'+   /* the collaborators share the line: a long title scrolls in what is left */
-      '#me-about-screen .ab-collabs{columns:1;}'+
       '#me-bar [data-a="full"]{display:none;}'+
     '}'+
     /* reduced motion: movement dies, fades stay */
@@ -383,14 +384,14 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
     '</div>'+
     /* bottom right: the radio corner — the word, or pause + title while playing */
     '<div id="me-corner">'+
+      /* hidden until there are some */
+      '<button id="me-btncollabs" class="txt" aria-label="Collaborators — open the list" hidden>collaborators</button>'+
       /* the pause is set in the same face as the title it stands beside, not drawn as a shape:
          two bars of the dot matrix rather than two rectangles of svg */
       '<button id="me-stop" class="icon" aria-label="Pause music">||</button>'+
       '<div id="me-music" role="button" aria-label="Radio — current song"></div>'+
       '<button id="me-radio" class="txt" aria-pressed="false" aria-label="Radio — toggle radio view">radio</button>'+
     '</div>'+
-    /* bottom left: the collaborators — hidden until there are some */
-    '<button id="me-btncollabs" aria-label="Collaborators — open the list" hidden>collaborators</button>'+
     '<div id="me-tc" aria-hidden="true"></div>';
   document.body.appendChild(app);
   /* the loader's veil hid Cargo's own content until now: the site is mounted, lift it */
@@ -2240,7 +2241,10 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
   // ── data + render list ──────────────────────────────────────────
   fetch(DATA_URL,{cache:"no-cache"}).then(function(r){return r.json();}).then(function(d){
     PROJECTS=(d.projects||[]).filter(function(p){return p.published!==false;});
-    COLLABS=(d.collaborators||[]).filter(function(c){return c&&c.name;});
+    /* a–z by the name as written; case, accents and a leading sign do not count (+ANAN is an A) */
+    function abc(c){return c.name.replace(/^[^\p{L}\p{N}]+/u,'')||c.name;}
+    COLLABS=(d.collaborators||[]).filter(function(c){return c&&c.name;}).sort(function(a,b){
+      return abc(a).localeCompare(abc(b),'en',{sensitivity:'base',numeric:true});});
     app.querySelector('#me-btncollabs').hidden=!COLLABS.length;
     /* speedramp delays: d(i)=150(1-0.8^i) — accelerating pour, caps ~150ms */
     function rampD(i){return Math.round(150*(1-Math.pow(0.8,i)))+'ms';}
