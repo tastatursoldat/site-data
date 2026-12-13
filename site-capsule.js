@@ -289,6 +289,14 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
     '#me-about-screen .txt{margin:auto;max-width:32em;font:800 18px/1.85 '+FONT_LCD+';color:var(--me-theme-laid);mix-blend-mode:multiply;'+
       'white-space:pre-line;}'+   /* nothing after this may set colour again: it was doing exactly that */
     '#me-about-screen .txt a{color:var(--me-theme-laid);text-decoration:none;}'+
+    /* collaborators sit between the words and the contact: labelled in the mark's own voice
+       (helvetica, ink), the names in the screen's dots. pointing at one lowers the rest, the way
+       the index lowers every row but the one under the cursor */
+    '#me-about-screen .ab-collabs{margin:0 0 1.85em;}'+
+    '#me-about-screen .ab-h{font:700 15px/1.55 '+FONT+';color:#0a0a0a;mix-blend-mode:normal;margin-bottom:.35em;}'+
+    '#me-about-screen .ab-c{display:block;width:fit-content;transition:opacity 160ms ease;}'+
+    '@media (hover:hover){#me-about-screen .ab-collabs:has(a.ab-c:hover) .ab-c:not(:hover){opacity:.35;}}'+
+    '#me-about-screen a.ab-c:focus-visible{outline:1.5px solid #0a0a0a;outline-offset:3px;}'+
     '#me-about-screen .ab-brand{position:fixed;top:18px;left:19px;font:700 15px/1.55 '+FONT+';color:#0a0a0a;cursor:pointer;}'+
     /* the note: the mark opens it, a click anywhere puts it away. its own face — a serif,
        set large and narrow, the way a poem is set on paper */
@@ -319,7 +327,7 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
          the list, the dial's own labels and the two dot-matrix pages. A phone is held close, and
          at the sizes a desktop wants it all reads as shouting. */
       '#me-brand,#me-ctrl .txt,#me-corner .txt,#me-music,#me-corner #me-stop,#me-about-close,'+
-        '#me-col .plate,#me-note .nb,#me-about-screen .ab-brand{font-size:13px;}'+
+        '#me-col .plate,#me-note .nb,#me-about-screen .ab-brand,#me-about-screen .ab-h{font-size:13px;}'+
       '#me-band .b-note,#me-band .b-title{font-size:14px;}'+
       '#me-band .g-label{font-size:9px;}#me-band .b-freq{font-size:10px;}'+
       '#me-dial,#me-stamp{transition:opacity 120ms ease;}'+
@@ -2225,6 +2233,7 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
   // ── data + render list ──────────────────────────────────────────
   fetch(DATA_URL,{cache:"no-cache"}).then(function(r){return r.json();}).then(function(d){
     PROJECTS=(d.projects||[]).filter(function(p){return p.published!==false;});
+    COLLABS=(d.collaborators||[]).filter(function(c){return c&&c.name;});
     /* speedramp delays: d(i)=150(1-0.8^i) — accelerating pour, caps ~150ms */
     function rampD(i){return Math.round(150*(1-Math.pow(0.8,i)))+'ms';}
     var html='<div class="me-row head" style="--d:0ms"><span>Year</span><span>№</span><span>Client</span><span>Title</span><span>Category</span></div>';
@@ -2246,9 +2255,20 @@ import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/
   }).catch(function(e){ console.error('[site-data]',e); listEl.textContent='Could not load projects.'; });
 
   // ── about ───────────────────────────────────────────────────────
+  /* the people the work is made with: they arrive with the projects (website-projects.json),
+     set by the hub. a name with a site links to it; a name without one is just a name */
+  var COLLABS=[];
+  function buildCollabsHTML(){
+    if(!COLLABS.length) return '';
+    return '<div class="ab-collabs"><div class="ab-h">collaborators</div>'+COLLABS.map(function(c){
+      var url=/^https?:\/\//i.test(c.url||'')?c.url:'';
+      return url?'<a class="ab-c" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a>'
+                :'<span class="ab-c">'+esc(c.name)+'</span>';
+    }).join('')+'</div>';
+  }
   function buildAboutHTML(){
     var igUrl='https://instagram.com/'+ABOUT_INSTAGRAM.replace('@','');
-    return esc(ABOUT_TEXT).replace(/\n/g,'<br>')+'<br><br>'+
+    return esc(ABOUT_TEXT).replace(/\n/g,'<br>')+'<br><br>'+buildCollabsHTML()+
       '<a href="'+igUrl+'" target="_blank" rel="noopener">'+esc(ABOUT_INSTAGRAM)+'</a><br>'+
       '<a href="mailto:'+ABOUT_EMAIL+'">'+esc(ABOUT_EMAIL)+'</a>';
   }
